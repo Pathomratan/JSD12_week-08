@@ -1,6 +1,21 @@
-import Castle from "./components/Castle";
+import { useState } from "react";
+import Castle from "./components/01_Castle";
 
 export default function App() {
+  // Creating State Variable
+  const [question, setQuestion] = useState("")
+  const [answer, setAnswer] = useState("")
+
+  const handleQuestion = (e) => {
+    console.log(e);
+    setQuestion(e.target.value);
+  }
+
+  const handleAnswer = (e) => {
+    console.log(e);
+    setAnswer(e.target.value)
+  }
+
   return (
     // <div className="min-h-screen flex justify-center bg-blue-950">
     //   {/* <div className="p-6 gap-y-6 flex flex-col justify-start w-[80%] lg:w-[70%]">
@@ -23,21 +38,23 @@ export default function App() {
         Message for JSD12:
         <span className="text-yellow-300">
           {/* question or waiting for a message */}
+          {question ? question : "Waiting for the message"}
         </span>
       </p>
       <textarea
-        value="Banana"
-        onChange=""
+        value={question}
+        onChange={handleQuestion}
         className="bg-white text-black rounded px-2 py-1"
         placeholder="Type your message here..."
       />
       <p className="text-green-300">
-        Reply from Secret Room:
+        Reply from Secret Room:{" "}
         <span className="text-yellow-300">
             {/* answer or waiting for a reply */}
+            {answer}
         </span>
       </p>
-      <Castle />
+      <Castle question={question} answer={answer} handleAnswer={handleAnswer} />
     </div>
   );
 }
